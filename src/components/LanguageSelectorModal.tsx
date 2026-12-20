@@ -1,4 +1,5 @@
-import { Globe, HeartPulse, X } from 'lucide-react';
+import { Globe, X } from 'lucide-react';
+import { IMAGES } from '../data/hospitalData';
 import {
   LANGUAGE_OPTIONS,
   LanguageCode,
@@ -37,9 +38,11 @@ export default function LanguageSelectorModal({
       >
         <div className="bg-slate-50 px-7 pb-6 pt-7 border-b border-slate-200 sm:px-8">
           <div className="flex items-start justify-between gap-4">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-slate-200 text-teal-clinical shadow-sm">
-              <HeartPulse className="h-6 w-6" aria-hidden="true" />
-            </div>
+            <img
+              src={IMAGES.logo}
+              alt="Sudeep ENT Hospital"
+              className="h-10 w-auto object-contain"
+            />
             {canDismiss && onClose && (
               <button
                 type="button"

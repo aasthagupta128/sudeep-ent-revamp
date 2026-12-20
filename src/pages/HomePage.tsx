@@ -129,7 +129,7 @@ export default function HomePage({
                   src={IMAGES.heroSuite}
                   alt={h.heroImageAlt}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover lg:aspect-auto"
+                  className="h-full w-full object-cover object-top lg:aspect-auto"
                 />
               </div>
             </div>
@@ -394,7 +394,7 @@ export default function HomePage({
                   src={IMAGES.cochlearCare}
                   alt={h.cochlearHeading}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>
@@ -409,10 +409,10 @@ export default function HomePage({
             <div className="lg:col-span-6">
               <div className="h-full min-h-[280px] overflow-hidden rounded-3xl border border-sky-border bg-sky-wash shadow-sm">
                 <img
-                  src={IMAGES.modularOT}
+                  src={IMAGES.mentionTeam}
                   alt={h.whyHeading}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>

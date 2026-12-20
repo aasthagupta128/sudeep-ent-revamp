@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Cross, Globe, Menu, Phone, X } from 'lucide-react';
-import { HOSPITAL_CONTACT, PageId } from '../data/hospitalData';
+import { Globe, Menu, Phone, X } from 'lucide-react';
+import { HOSPITAL_CONTACT, IMAGES, PageId } from '../data/hospitalData';
 import {
   LANGUAGE_OPTIONS,
   LanguageCode,
@@ -39,19 +39,18 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-50 h-16 w-full border-b border-sky-border bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1220px] items-center justify-between gap-8 px-6">
-        {/* Zone 1: Medical cross emblem + single-line wordmark */}
+        {/* Zone 1: Official hospital logo */}
         <button
           type="button"
           onClick={() => handleLinkClick('home')}
-          className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-navy whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-85"
+          aria-label={t.brandFull}
+          className="inline-flex items-center shrink-0 transition-opacity duration-150 hover:opacity-85"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-wash text-medical"
-          >
-            <Cross className="h-4 w-4 fill-current" />
-          </span>
-          <span>{t.brandShort}</span>
+          <img
+            src={IMAGES.logo}
+            alt={t.brandFull}
+            className="h-9 w-auto object-contain sm:h-10"
+          />
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}

@@ -93,12 +93,12 @@ export default function FacilitiesPage({
           </div>
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-8 overflow-hidden rounded-3xl border border-sky-border bg-white shadow-sm lg:grid-cols-12">
-            <div className="min-h-[260px] bg-sky-wash lg:col-span-6">
+            <div className="min-h-[280px] bg-sky-wash lg:col-span-6">
               <img
-                src={IMAGES.modularOT}
+                src={IMAGES.otSurgery}
                 alt={f.heading}
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="flex flex-col justify-center gap-4 p-8 text-base leading-relaxed text-slate-700 lg:col-span-6 lg:p-10">
@@ -116,13 +116,25 @@ export default function FacilitiesPage({
       {/* GENERAL FACILITIES */}
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-[1220px] px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-medical">
-              {f.generalKicker}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              {f.generalHeading}
-            </h2>
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold tracking-wide text-medical">
+                {f.generalKicker}
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                {f.generalHeading}
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="aspect-[16/9] overflow-hidden rounded-3xl border border-sky-border bg-sky-wash shadow-sm">
+                <img
+                  src={IMAGES.modularOT}
+                  alt={f.generalHeading}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
