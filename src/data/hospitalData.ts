@@ -75,18 +75,18 @@ export const HOSPITAL_CONTACT = {
 };
 
 export const IMAGES = {
-  heroSuite: '/src/assets/images/hero_ent_suite_1797763657625.jpg',
-  doctorPrayatna: '/src/assets/images/doctor_prayatna_1797763656129.jpg',
-  doctorVidhi: '/src/assets/images/doctor_vidhi_1797763659173.jpg',
-  cochlearCare: '/src/assets/images/cochlear_implant_care_1797763658857.jpg',
-  modularOT: '/src/assets/images/modular_ot_suite_1797763656182.jpg',
-  hospitalLobby: '/src/assets/images/hospital_exterior_lobby_1797763657658.jpg',
-  mentionAward: '/src/assets/images/mention_award_stage_1797764293524.jpg',
-  mentionCIWorkshop: '/src/assets/images/mention_ci_workshop_1797764293453.jpg',
-  mentionRobotics: '/src/assets/images/mention_robotics_nav_1797764292540.jpg',
-  mentionTeam: '/src/assets/images/mention_medical_team_1797764293529.jpg',
-  mentionDebrider: '/src/assets/images/mention_debrider_tech_1797764293954.jpg',
-  mentionCommunity: '/src/assets/images/mention_community_event_1797764293697.jpg',
+  heroSuite: `${import.meta.env.BASE_URL}src/assets/images/hero_ent_suite_1797763657625.jpg`,
+  doctorPrayatna: `${import.meta.env.BASE_URL}src/assets/images/doctor_prayatna_1797763656129.jpg`,
+  doctorVidhi: `${import.meta.env.BASE_URL}src/assets/images/doctor_vidhi_1797763659173.jpg`,
+  cochlearCare: `${import.meta.env.BASE_URL}src/assets/images/cochlear_implant_care_1797763658857.jpg`,
+  modularOT: `${import.meta.env.BASE_URL}src/assets/images/modular_ot_suite_1797763656182.jpg`,
+  hospitalLobby: `${import.meta.env.BASE_URL}src/assets/images/hospital_exterior_lobby_1797763657658.jpg`,
+  mentionAward: `${import.meta.env.BASE_URL}src/assets/images/mention_award_stage_1797764293524.jpg`,
+  mentionCIWorkshop: `${import.meta.env.BASE_URL}src/assets/images/mention_ci_workshop_1797764293453.jpg`,
+  mentionRobotics: `${import.meta.env.BASE_URL}src/assets/images/mention_robotics_nav_1797764292540.jpg`,
+  mentionTeam: `${import.meta.env.BASE_URL}src/assets/images/mention_medical_team_1797764293529.jpg`,
+  mentionDebrider: `${import.meta.env.BASE_URL}src/assets/images/mention_debrider_tech_1797764293954.jpg`,
+  mentionCommunity: `${import.meta.env.BASE_URL}src/assets/images/mention_community_event_1797764293697.jpg`,
 };
 
 export const HOSPITAL_STATS = [
