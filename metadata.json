@@ -1,0 +1,6 @@
+{
+  "name": "Sudeep ENT Hospital",
+  "description": "Specialized Ear, Nose, Throat, Vertigo, Skull Base, and Cochlear Implant care across Surat, Navsari, and Bardoli since 1988.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
