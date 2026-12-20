@@ -17,6 +17,7 @@ import {
   Wind,
 } from 'lucide-react';
 import AppointmentBanner from '../components/AppointmentBanner';
+import CountUpNumber from '../components/CountUpNumber';
 import { CARE_SHORTCUT_META, CareShortcutItem } from '../data/careShortcuts';
 import {
   CENTER_LOCATIONS,
@@ -38,6 +39,7 @@ interface HomePageProps {
   language: LanguageCode;
   onNavigate: (page: PageId, hash?: string, filter?: SpecialtyCategory) => void;
   onSelectLanguage: (lang: LanguageCode) => void;
+  canAnimate?: boolean;
 }
 
 const SHORTCUT_ICONS: Record<CareShortcutItem['id'], typeof Ear> = {
@@ -54,6 +56,7 @@ export default function HomePage({
   language,
   onNavigate,
   onSelectLanguage,
+  canAnimate = true,
 }: HomePageProps) {
   const t = TRANSLATIONS[language];
   const h = t.home;
@@ -137,149 +140,61 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* VISUAL "HOW CAN WE HELP?" SHORTCUTS (Easy for all patients!) */}
-      <section className="py-14 lg:py-16">
-        <div className="mx-auto max-w-[1220px] px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-medical">
-              {quick.kicker}
-            </p>
-            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              {quick.heading}
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {quick.items.map((item) => {
-              const Icon = SHORTCUT_ICONS[item.id];
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() =>
-                    onNavigate('facilities', item.anchorId, item.category)
-                  }
-                  className="group flex flex-col items-start rounded-2xl border border-sky-border bg-white p-6 text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-medical hover:bg-sky-tint"
-                >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-wash text-medical transition-colors group-hover:bg-medical group-hover:text-white">
-                    <Icon className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-navy">
-                    {item.label}
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600">{item.hint}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-medical">
-                    <span>{quick.tapToSee}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* FULL-WIDTH MILESTONE STRIP */}
+      {/* FULL-WIDTH MILESTONE STRIP (KPI) */}
       <section
         aria-label="Hospital milestones"
         className="bg-navy text-white"
       >
-        <div className="mx-auto max-w-[1220px] px-6 py-10">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
-            {HOSPITAL_STATS.map((stat, idx) => {
-              const Icon = STAT_ICONS[idx];
-              return (
-                <div key={stat.value} className="flex items-start gap-3.5">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal-bright">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <div className="font-display text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
-                      {stat.value}
-                    </div>
-                    <div className="mt-0.5 text-xs leading-snug text-slate-300 sm:text-sm">
-                      {h.statsLabels[idx]}
-                    </div>
+        <div className="mx-auto max-w-[1220px] px-6 py-10 lg:py-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Highlighted Surgery Count-Up Feature */}
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-5 rounded-2xl border border-teal-bright/30 bg-white/10 p-6 shadow-sm">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-clinical text-white shadow-sm">
+                  <Award className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="font-display text-4xl font-extrabold leading-none tracking-tight text-white sm:text-5xl">
+                    <CountUpNumber
+                      target={12684}
+                      durationMs={2000}
+                      enabled={canAnimate}
+                    />
+                  </div>
+                  <div className="mt-1.5 text-sm font-semibold tracking-wide text-teal-bright sm:text-base">
+                    {h.statsLabels[0]}
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
+            </div>
 
-      {/* CENTERS & TIMINGS */}
-      <section className="py-16 lg:py-20">
-        <div className="mx-auto max-w-[1220px] px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-medical">
-              {h.centersKicker}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              {h.centersHeading}
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {CENTER_LOCATIONS.map((center) => {
-              const loc = t.centers[center.id];
-              return (
-                <article
-                  key={center.id}
-                  className="flex flex-col rounded-3xl border border-sky-border bg-white p-7 shadow-sm transition-colors duration-150 hover:border-medical"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-wash text-medical">
-                      <MapPin className="h-6 w-6" aria-hidden="true" />
+            {/* Remaining 3 Milestones */}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-7 lg:gap-8">
+              {HOSPITAL_STATS.slice(1).map((stat, idx) => {
+                const Icon = STAT_ICONS[idx + 1];
+                return (
+                  <div key={stat.value} className="flex items-start gap-3.5">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal-bright">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-display text-xl font-bold text-navy">
-                        {loc.city}
-                      </h3>
-                      <p className="text-xs font-medium text-slate-600">
-                        {loc.area} · {loc.established}
-                      </p>
+                      <div className="font-display text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
+                        {stat.value}
+                      </div>
+                      <div className="mt-0.5 text-xs leading-snug text-slate-300 sm:text-sm">
+                        {h.statsLabels[idx + 1]}
+                      </div>
                     </div>
                   </div>
-
-                  <div className="mt-5 flex items-center gap-2 rounded-xl bg-sky-tint px-4 py-3 text-sm font-bold text-navy tabular-nums">
-                    <Clock className="h-4 w-4 text-medical shrink-0" aria-hidden="true" />
-                    <span>
-                      {h.days} · {center.timings}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600">
-                    {loc.address}
-                  </p>
-
-                  <div className="mt-6 flex items-center gap-3">
-                    <a
-                      href={HOSPITAL_CONTACT.phoneHref}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-healing px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-healing-hover"
-                    >
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                      <span>{quick.callNow}</span>
-                    </a>
-                    <a
-                      href={center.mapsUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky-border bg-sky-tint px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:border-medical"
-                    >
-                      <span>{h.openMaps.split(' ')[0]}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* DOCTORS FIRST — WARM, REASSURING PORTRAITS */}
-      <section className="border-y border-sky-border bg-white py-16 lg:py-20">
+      <section className="border-b border-sky-border bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1220px] px-6">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -389,15 +304,127 @@ export default function HomePage({
                   </a>
                 </div>
               </div>
-              <div className="min-h-[260px] bg-slate-800 lg:col-span-5">
+              <div className="flex min-h-[280px] items-center justify-center bg-white p-5 sm:p-7 lg:col-span-5">
                 <img
                   src={IMAGES.cochlearCare}
                   alt={h.cochlearHeading}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full max-h-[380px] w-full object-contain"
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CENTERS & TIMINGS (BRANCHES) */}
+      <section className="border-y border-sky-border bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1220px] px-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-medical">
+              {h.centersKicker}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+              {h.centersHeading}
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {CENTER_LOCATIONS.map((center) => {
+              const loc = t.centers[center.id];
+              return (
+                <article
+                  key={center.id}
+                  className="flex flex-col rounded-3xl border border-sky-border bg-sky-tint p-7 shadow-sm transition-colors duration-150 hover:border-medical"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-medical shadow-sm">
+                      <MapPin className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-navy">
+                        {loc.city}
+                      </h3>
+                      <p className="text-xs font-medium text-slate-600">
+                        {loc.area} · {loc.established}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-2 rounded-xl border border-sky-border bg-white px-4 py-3 text-sm font-bold text-navy tabular-nums">
+                    <Clock className="h-4 w-4 text-medical shrink-0" aria-hidden="true" />
+                    <span>
+                      {h.days} · {center.timings}
+                    </span>
+                  </div>
+
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600">
+                    {loc.address}
+                  </p>
+
+                  <div className="mt-6 flex items-center gap-3">
+                    <a
+                      href={HOSPITAL_CONTACT.phoneHref}
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-healing px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-healing-hover"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      <span>{quick.callNow}</span>
+                    </a>
+                    <a
+                      href={center.mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky-border bg-white px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:border-medical"
+                    >
+                      <span>{h.openMaps.split(' ')[0]}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* VISUAL "WHAT BRINGS YOU HERE?" SHORTCUTS (Easy for all patients!) */}
+      <section className="py-14 lg:py-16">
+        <div className="mx-auto max-w-[1220px] px-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-medical">
+              {quick.kicker}
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+              {quick.heading}
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {quick.items.map((item) => {
+              const Icon = SHORTCUT_ICONS[item.id];
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    onNavigate('facilities', item.anchorId, item.category)
+                  }
+                  className="group flex flex-col items-start rounded-2xl border border-sky-border bg-white p-6 text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-medical hover:bg-sky-tint"
+                >
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-wash text-medical transition-colors group-hover:bg-medical group-hover:text-white">
+                    <Icon className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-bold text-navy">
+                    {item.label}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">{item.hint}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-medical">
+                    <span>{quick.tapToSee}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>

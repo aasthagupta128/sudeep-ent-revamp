@@ -79,7 +79,7 @@ export const IMAGES = {
   heroSuite: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2023-09-30_at_10.52.34_PM__29__9c5556bd.jpeg`,
   doctorPrayatna: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_46eef3cc5fa4357d_dbce52a7.png`,
   doctorVidhi: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_46eef3cc5fa4357d__1__95bcedb2.png`,
-  cochlearCare: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2023-09-30_at_10.52.34_PM__6__64fa0509.jpeg`,
+  cochlearCare: `${import.meta.env.BASE_URL}assets/aistudio/images_52b01b6b.jfif`,
   modularOT: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2023-09-30_at_10.52.34_PM__16__f309c32b.jpeg`,
   otSurgery: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_fe7362a25c5877a0_29b006a3.png`,
   hospitalLobby: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2023-09-30_at_10.52.34_PM__14__38e5e7e3.jpeg`,
@@ -92,7 +92,7 @@ export const IMAGES = {
 };
 
 export const HOSPITAL_STATS = [
-  { value: '10,000+', label: 'ENT surgeries performed' },
+  { value: '12,684', label: 'Successful ENT surgeries' },
   { value: '1988', label: 'Serving South Gujarat since' },
   { value: '3', label: 'Centers · Surat, Navsari, Bardoli' },
   { value: 'Modular OT', label: 'Laminar flow & Zeiss microscope' },
@@ -208,7 +208,7 @@ export const WHY_CHOOSE_POINTS = [
   },
   {
     index: '02',
-    title: 'Over 10,000 Successful Surgeries',
+    title: '12,684 Successful Surgeries',
     description:
       '5 to 10+ years of focused microsurgical experience supported by continuous national and international fellowship training.',
   },

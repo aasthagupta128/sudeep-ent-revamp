@@ -92,6 +92,7 @@ export default function App() {
             language={activeLanguage}
             onNavigate={handleNavigate}
             onSelectLanguage={handleSelectLanguage}
+            canAnimate={!languageModalOpen}
           />
         )}
         {activePage === 'about' && <AboutPage language={activeLanguage} />}

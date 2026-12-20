@@ -224,7 +224,7 @@ export const TRANSLATIONS: Record<LanguageCode, LocalizedContent> = {
       heroImageAlt:
         'Modern sunlit consultation suite and atrium at Sudeep ENT Hospital',
       statsLabels: [
-        'ENT surgeries performed',
+        'Successful ENT surgeries',
         'Serving South Gujarat since',
         'Centers · Surat, Navsari, Bardoli',
         'Laminar flow & Zeiss microscope',
@@ -275,7 +275,7 @@ export const TRANSLATIONS: Record<LanguageCode, LocalizedContent> = {
             'Dedicated expertise spanning cochlear implants, skull base surgery, neuro-otology, and diagnostic vertigo management.',
         },
         {
-          title: 'Over 10,000 Successful Surgeries',
+          title: '12,684 Successful Surgeries',
           description:
             '5 to 10+ years of focused microsurgical experience supported by continuous national and international fellowship training.',
         },
@@ -654,7 +654,7 @@ export const TRANSLATIONS: Record<LanguageCode, LocalizedContent> = {
             'कॉक्लियर इम्प्लांट, स्कल बेस सर्जरी, न्यूरो-ओटोलॉजी और वर्टिगो प्रबंधन में समर्पित विशेषज्ञता।',
         },
         {
-          title: '10,000+ सफल सर्जरी का अनुभव',
+          title: '12,684 सफल सर्जरी का अनुभव',
           description:
             'राष्ट्रीय एवं अंतरराष्ट्रीय फ़ेलोशिप प्रशिक्षण के साथ 5 से 10+ वर्षों का सूक्ष्म शल्य चिकित्सा अनुभव।',
         },
@@ -1033,7 +1033,7 @@ export const TRANSLATIONS: Record<LanguageCode, LocalizedContent> = {
             'કોક્લિયર ઇમ્પ્લાન્ટ, સ્કલ બેઝ સર્જરી, ન્યુરો-ઓટોલોજી અને વર્ટિગો વ્યવસ્થાપનમાં સમર્પિત નિષ્ણાતતા.',
         },
         {
-          title: '10,000+ સફળ સર્જરીનો અનુભવ',
+          title: '12,684 સફળ સર્જરીનો અનુભવ',
           description:
             'રાષ્ટ્રીય અને આંતરરાષ્ટ્રીય ફેલોશિપ તાલીમ સાથે 5 થી 10+ વર્ષનો સૂક્ષ્મ શસ્ત્રક્રિયા અનુભવ.',
         },
